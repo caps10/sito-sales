@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campionato</title>
+    <link rel="stylesheet" href="../stile/style.css">
+</head>
+<body>
+    <nav class="navbar"><img src="../immagini\sales_logo.jpg" alt="Logo"><div class="nav-links">
+        <a href="../index.html">Home</a><a href="chisiamo.html">Chi Siamo</a><a href="squadra.html">Squadra</a><a href="campionato.html">Campionato</a><a href="contatti.html">Contatti</a>
+    </div></nav>
+
+    <main class="content">
+        <h1>Classifica Campionato</h1>
+        <table id="tabellaClassifica">
+            <thead>
+                <tr><th>POS</th><th>SQUADRA</th><th>PTI</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Tecnomill Castel Madama</td><td class="punti-box">38</td></tr>
+                <tr><td>2</td><td>Sempione Afro</td><td class="punti-box">34</td></tr>
+                <tr><td>3</td><td>volley tuscolano</td><td class="punti-box">32</td></tr>
+                <tr><td>4</td><td>castelgandolfo</td><td class="punti-box">27</td></tr>
+                <tr><td>5</td><td>Decimo Roma</td><td class="punti-box">26</td></tr>
+                <tr><td>6</td><td>USD SALES</td><td class="punti-box">25</td></tr>
+                <tr><td>7</td><td>borghesiana</td><td class="punti-box">19</td></tr>
+                <tr><td>8</td><td>rieti</td><td class="punti-box">12</td></tr>
+                <tr><td>9</td><td>montesacro</td><td class="punti-box">8</td></tr>
+                <tr><td>10</td><td>villalba</td><td class="punti-box">1</td></tr>
+            </tbody>
+        </table>
+        <button class="btn-calcola" onclick="ordina()">CALCOLA POSIZIONI</button>
+    </main>
+
+    <footer class="footer">
+        <div><h3>USD SALES</h3></div>
+        <div><h3>SOCIAL</h3><p>📸 Instagram</p><p>🎵 TikTok</p></div>
+        <div><h3>INFO UTILI</h3><a href="../index.html">Home</a></div>
+    </footer>
+
+    <script>
+        // Logica Punti: Click=1, Doppio Click=3
+        document.querySelectorAll('.punti-box').forEach(cella => {
+            let clickTimer;
+            cella.addEventListener('click', function() {
+                clickTimer = setTimeout(() => {
+                    this.innerText = parseInt(this.innerText) + 1;
+                }, 200);
+            });
+            cella.addEventListener('dblclick', function() {
+                clearTimeout(clickTimer);
+                this.innerText = parseInt(this.innerText) + 3;
+            });
+        });
+
+        // Logica Ordine Classifica
+        function ordina() {
+            let table = document.getElementById('tabellaClassifica');
+            let rows = Array.from(table.rows).slice(1);
+            rows.sort((a, b) => parseInt(b.cells[2].innerText) - parseInt(a.cells[2].innerText));
+            rows.forEach((row, index) => {
+                row.cells[0].innerText = index + 1;
+                table.tBodies[0].appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

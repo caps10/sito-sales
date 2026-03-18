@@ -1,0 +1,43 @@
+/* Reset e Font */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f8f9fa; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* NAVBAR VERDE (Foto 1) */
+.navbar { background-color: #28a745; padding: 15px; text-align: center; width: 100%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.navbar img { width: 60px; margin-bottom: 10px; }
+.nav-links { list-style: none; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+.nav-links a { color: white; text-decoration: none; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+
+/* CONTENUTI */
+.content { flex: 1; max-width: 1100px; margin: 20px auto; width: 90%; background: white; padding: 30px; border-radius: 8px; }
+h1 { margin-bottom: 20px; font-size: 2rem; }
+
+/* SQUADRA (Foto 7) */
+.ruolo-header { background: #333; color: white; padding: 10px; margin-top: 25px; border-radius: 4px; text-transform: uppercase; }
+.player-row { display: flex; justify-content: space-between; padding: 15px 5px; border-bottom: 1px solid #eee; font-size: 1.1rem; }
+
+/* CAMPIONATO (Foto 5) */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th { background-color: #007bff; color: white; padding: 12px; text-align: left; }
+td { padding: 12px; border-bottom: 1px solid #ddd; }
+.punti-box { font-weight: bold; color: #007bff; cursor: pointer; text-align: center; width: 80px; font-size: 1.3rem; border: 1px solid #eee; border-radius: 5px; }
+.btn-calcola { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 1.2rem; margin-top: 25px; cursor: pointer; font-weight: bold; }
+
+/* CONTATTI (Foto 4) */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+.form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+input, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; }
+.btn-invia { background: #555; color: white; padding: 12px 40px; border: none; margin-top: 20px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+
+/* FOOTER NERO (Foto 6) */
+.footer { background-color: #000; color: #fff; padding: 40px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+.footer h3 { font-size: 1.1rem; margin-bottom: 15px; text-transform: uppercase; border-bottom: 1px solid #444; padding-bottom: 8px; }
+.footer p, .footer a { color: #ccc; text-decoration: none; font-size: 0.9rem; margin-bottom: 8px; display: block; }
+.social-icons { display: flex; gap: 15px; font-size: 1.2rem; }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .footer { grid-template-columns: 1fr; text-align: center; }
+    .social-icons { justify-content: center; }
+    .form-grid { grid-template-columns: 1fr; }
+}
